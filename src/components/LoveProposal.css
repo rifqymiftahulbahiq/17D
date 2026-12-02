@@ -1,0 +1,2615 @@
+.proposal-page {
+  --proposal-pink: #e9a9bd;
+  --proposal-pink-light: #fff1f5;
+  --proposal-pink-soft: #f8dce6;
+  --proposal-maroon: #761b3c;
+  --proposal-maroon-dark: #481124;
+  --proposal-maroon-soft: #a34d6c;
+  --proposal-gold: #c9a36a;
+  --proposal-text: #765665;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 65px 20px 75px;
+  background:
+    radial-gradient(ellipse at 12% 14%, rgba(244, 114, 182, 0.42) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 16%, rgba(251, 146, 60, 0.34) 0%, transparent 46%),
+    radial-gradient(ellipse at 18% 85%, rgba(236, 72, 153, 0.32) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 84%, rgba(192, 132, 252, 0.28) 0%, transparent 48%),
+    linear-gradient(145deg, #fff4f8 0%, #fce0ec 35%, #f9cbe0 70%, #f7bdd8 100%);
+  color: var(--proposal-maroon);
+  font-family: inherit;
+}
+
+.proposal-page *,
+.proposal-page *::before,
+.proposal-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ANIMATED ROMANTIC AURORA & LIGHT BEAMS
+   (100% GPU-Accelerated, Zero Blur Lag)
+========================================= */
+
+.proposal-aurora-layer,
+.proposal-bokeh-layer,
+.proposal-motes-layer,
+.proposal-sparkles-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.proposal-aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.aurora-one {
+  top: -12%;
+  left: -8%;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.42) 0%, rgba(244, 114, 182, 0.14) 48%, transparent 72%);
+  animation: proposalAuroraDrift 16s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+  top: -8%;
+  right: -10%;
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(253, 186, 116, 0.38) 0%, rgba(251, 113, 133, 0.15) 50%, transparent 72%);
+  animation: proposalAuroraDrift 19s ease-in-out infinite alternate -4s;
+}
+
+.aurora-three {
+  bottom: -14%;
+  left: 8%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(219, 39, 119, 0.1) 50%, transparent 72%);
+  animation: proposalAuroraDrift 15s ease-in-out infinite alternate -7s;
+}
+
+.aurora-four {
+  bottom: -10%;
+  right: 4%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(216, 180, 254, 0.34) 0%, rgba(244, 114, 182, 0.12) 50%, transparent 72%);
+  animation: proposalAuroraDrift 17s ease-in-out infinite alternate -10s;
+}
+
+@keyframes proposalAuroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(38px, 28px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.proposal-mist-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.mist-one {
+  top: 18%;
+  left: -6%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(254, 215, 170, 0.32) 0%, rgba(244, 114, 182, 0.14) 48%, transparent 72%);
+  animation: mistFloat 13s ease-in-out infinite alternate;
+}
+
+.mist-two {
+  bottom: 12%;
+  right: -5%;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(251, 182, 206, 0.36) 0%, rgba(216, 180, 254, 0.14) 48%, transparent 72%);
+  animation: mistFloat 15s ease-in-out infinite alternate-reverse -4s;
+}
+
+@keyframes mistFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(28px, -22px, 0) scale(1.1);
+    opacity: 0.95;
+  }
+}
+
+/* =========================================
+   LUMINOUS BOKEH LIGHT CIRCLES
+========================================= */
+
+.proposal-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: bokehFloat ease-in-out infinite alternate;
+}
+
+.bokeh-rose {
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.55) 0%, rgba(244, 114, 182, 0.24) 55%, rgba(244, 114, 182, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+.bokeh-gold {
+  background: radial-gradient(circle at 35% 35%, rgba(255, 251, 235, 0.65) 0%, rgba(251, 191, 36, 0.18) 55%, transparent 100%);
+  border: 1px solid rgba(254, 243, 199, 0.55);
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+.bokeh-pearl {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65) 0%, rgba(252, 231, 243, 0.25) 60%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+}
+
+@keyframes bokehFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -24px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+/* =========================================
+   FIREFLY DUST & CELESTIAL SPARKLES
+========================================= */
+
+.proposal-light-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(254, 215, 170, 0.85) 45%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 16px rgba(244, 114, 182, 0.45);
+  animation: motePulse ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes motePulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.65);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(10px, -16px, 0) scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.proposal-celestial-sparkle {
+  position: absolute;
+  color: rgba(190, 24, 93, 0.65);
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 16px rgba(244, 114, 182, 0.55);
+  animation: sparkleTwinkle ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes sparkleTwinkle {
+  0% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.28) rotate(35deg);
+    opacity: 0.95;
+  }
+}
+
+.proposal-floating {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.proposal-floating-item {
+  position: absolute;
+  bottom: -48px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(190, 80, 130, 0.22));
+  animation: proposalFloatUp linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes proposalFloatUp {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--float-opacity, 0.78);
+  }
+  50% {
+    transform: translate3d(22px, -55vh, 0) rotate(14deg) scale(1.02);
+    opacity: var(--float-opacity, 0.78);
+  }
+  88% {
+    opacity: var(--float-opacity, 0.78);
+  }
+  100% {
+    transform: translate3d(-18px, -112vh, 0) rotate(-14deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   DAYLIGHT VS FAIRYTALE CROSSFADE BACKDROPS
+========================================= */
+
+.proposal-daylight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proposal-daylight-backdrop.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.95s;
+}
+
+/* Fairytale Royal Curtain Entrance */
+.proposal-fairytale-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(253, 224, 170, 0.55) 0%,
+    rgba(232, 121, 249, 0.32) 38%,
+    rgba(36, 16, 51, 0.85) 80%,
+    rgba(20, 9, 32, 0.95) 100%
+  );
+  animation: fairytaleCurtainSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fairytaleCurtainSweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+    visibility: hidden;
+  }
+}
+
+/* =========================================
+   ENCHANTED ROYAL FAIRYTALE TWILIGHT BACKDROP
+   (Khusus halaman 'question' & 'closing')
+========================================= */
+
+.proposal-fairytale-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(192, 132, 252, 0.25) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 20%, rgba(244, 114, 182, 0.24) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 92%, rgba(251, 146, 60, 0.22) 0%, transparent 52%),
+    linear-gradient(155deg, #120822 0%, #241038 38%, #3c1646 72%, #1d0d2e 100%);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 1s;
+}
+
+.proposal-fairytale-backdrop.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.fairytale-nebula {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.nebula-left {
+  top: -120px;
+  left: -100px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.34) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 72%);
+  animation: proposalAuroraDrift 17s ease-in-out infinite alternate;
+}
+
+.nebula-right {
+  top: 8%;
+  right: -120px;
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.32) 0%, rgba(236, 72, 153, 0.08) 50%, transparent 72%);
+  animation: proposalAuroraDrift 20s ease-in-out infinite alternate -5s;
+}
+
+.nebula-horizon {
+  bottom: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 780px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.2) 0%, rgba(244, 114, 182, 0.14) 45%, transparent 72%);
+  animation: horizonBreathe 10s ease-in-out infinite alternate;
+}
+
+@keyframes horizonBreathe {
+  0% {
+    opacity: 0.65;
+    transform: translateX(-50%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+/* Delicate Rotating Golden Stardust Rings */
+.fairytale-orbital-arc {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.arc-left {
+  top: 6%;
+  left: -90px;
+  width: 340px;
+  height: 340px;
+  border: 1.5px dashed rgba(253, 224, 138, 0.24);
+  box-shadow: inset 0 0 40px rgba(244, 114, 182, 0.08);
+  animation: orbitalSpin 36s linear infinite;
+}
+
+.arc-right {
+  bottom: 4%;
+  right: -110px;
+  width: 380px;
+  height: 380px;
+  border: 1.5px dashed rgba(244, 114, 182, 0.24);
+  box-shadow: inset 0 0 45px rgba(168, 85, 247, 0.08);
+  animation: orbitalSpin 42s linear infinite reverse;
+}
+
+@keyframes orbitalSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Crescent Moon */
+.fairytale-moon {
+  position: absolute;
+  top: 9%;
+  left: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  animation: moonSway 6s ease-in-out infinite alternate;
+}
+
+.fairytale-moon-halo {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.32) 0%, rgba(240, 171, 252, 0.14) 45%, transparent 72%);
+}
+
+.fairytale-moon-glyph {
+  position: relative;
+  font-size: 48px;
+  line-height: 1;
+  color: #fef3c7;
+  text-shadow:
+    0 0 18px rgba(253, 224, 71, 0.85),
+    0 0 38px rgba(244, 114, 182, 0.6);
+}
+
+@keyframes moonSway {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+}
+
+/* Twinkling Royal Night Stars */
+.fairytale-stars-layer,
+.fairytale-meteors-layer,
+.fairytale-fireflies-layer,
+.fairytale-motifs-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fairytale-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 12px rgba(216, 180, 254, 0.75);
+  animation: fairyStarTwinkle ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.fairytale-star.is-gold {
+  background: #fef08a;
+  box-shadow: 0 0 7px #fde047, 0 0 14px rgba(251, 191, 36, 0.7);
+}
+
+@keyframes fairyStarTwinkle {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+/* Golden Shooting Stars */
+.fairytale-meteor {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform-origin: left center;
+  animation: fairyMeteorStreak linear infinite;
+}
+
+.fairytale-meteor-head {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fef9c3;
+  box-shadow: 0 0 8px #ffffff, 0 0 18px #facc15, 0 0 32px #f472b6;
+  flex-shrink: 0;
+}
+
+.fairytale-meteor-tail {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(254, 240, 138, 0.95), rgba(244, 114, 182, 0.65) 45%, transparent 100%);
+  border-radius: 2px;
+}
+
+@keyframes fairyMeteorStreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(55px, 32px, 0) scale(1);
+  }
+  26% {
+    opacity: 0.9;
+  }
+  40% {
+    opacity: 0;
+    transform: translate3d(300px, 175px, 0) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(300px, 175px, 0) scale(0.85);
+  }
+}
+
+/* Warm Golden Fairy Fireflies */
+.fairytale-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef9c3 0%, rgba(253, 224, 71, 0.7) 45%, transparent 100%);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.75), 0 0 22px rgba(244, 114, 182, 0.45);
+  animation: fireflyDrift ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes fireflyDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(22px, -28px, 0) scale(1.25);
+    opacity: 0.4;
+  }
+}
+
+/* Floating Royal Motifs */
+.fairytale-motif-item {
+  position: absolute;
+  bottom: -48px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+  animation: motifFloatUp linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes motifFloatUp {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--motif-opacity, 0.8);
+  }
+  50% {
+    transform: translate3d(20px, -55vh, 0) rotate(12deg) scale(1.05);
+    opacity: var(--motif-opacity, 0.8);
+  }
+  88% {
+    opacity: var(--motif-opacity, 0.8);
+  }
+  100% {
+    transform: translate3d(-16px, -112vh, 0) rotate(-12deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Fairytale Music Pill (Only on Fairytale & Closing) */
+.proposal-music-pill {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px;
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  border-radius: 999px;
+  background: rgba(38, 16, 62, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fef3c7;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 24px rgba(15, 5, 30, 0.45), 0 0 18px rgba(244, 114, 182, 0.2);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.proposal-music-pill:hover {
+  border-color: #fde68a;
+  color: #ffffff;
+  box-shadow: 0 8px 28px rgba(244, 114, 182, 0.35), 0 0 20px rgba(253, 224, 71, 0.35);
+}
+
+.proposal-music-pill.is-playing {
+  border-color: rgba(244, 114, 182, 0.75);
+  background: linear-gradient(135deg, rgba(64, 21, 84, 0.86), rgba(112, 26, 85, 0.82));
+}
+
+.proposal-music-mini-eq {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.proposal-music-mini-eq span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #fde047;
+  animation: fairyEq 0.7s ease-in-out infinite alternate;
+}
+
+.proposal-music-mini-eq span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.proposal-music-mini-eq span:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+@keyframes fairyEq {
+  from { height: 3px; }
+  to { height: 11px; }
+}
+
+/* Click / Touch sparks delight */
+.proposal-click-sparks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
+}
+
+.proposal-click-heart {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font-size: 22px;
+  filter: drop-shadow(0 2px 8px rgba(219, 39, 119, 0.4));
+}
+
+/* Main premium card */
+.proposal-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 660px;
+  padding: 3px;
+  border: 1.5px solid rgba(236, 72, 153, 0.38);
+  border-radius: 34px;
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 240, 247, 0.95) 50%,
+      rgba(255, 230, 242, 0.94) 100%);
+  box-shadow:
+    0 32px 85px rgba(157, 23, 77, 0.2),
+    0 12px 35px rgba(219, 39, 119, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.proposal-card.is-fairytale {
+  border-color: rgba(253, 224, 138, 0.6);
+  box-shadow:
+    0 34px 95px rgba(10, 4, 24, 0.55),
+    0 0 55px rgba(244, 114, 182, 0.28),
+    0 0 0 1px rgba(254, 243, 199, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.proposal-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 1px solid rgba(201, 163, 106, .22);
+  border-radius: 27px;
+  pointer-events: none;
+}
+
+.proposal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 46px 43px;
+  border-radius: 31px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(250, 224, 234, .38), transparent 35%),
+    linear-gradient(145deg, #fffefd, #fffafd);
+  text-align: center;
+  overflow: hidden;
+}
+
+.proposal-content::before,
+.proposal-content::after {
+  content: "✧";
+  position: absolute;
+  color: rgba(201, 163, 106, .55);
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.proposal-content::before {
+  top: 25px;
+  left: 28px;
+}
+
+.proposal-content::after {
+  right: 28px;
+  bottom: 25px;
+}
+
+/* Intro date */
+.proposal-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 32px;
+  padding: 10px 17px;
+  border: 1px solid rgba(201, 163, 106, .32);
+  border-radius: 50px;
+  background: rgba(255, 244, 248, .85);
+  color: var(--proposal-maroon-soft);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Envelope */
+.proposal-envelope {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  margin-bottom: 29px;
+  border: 1px solid rgba(201, 163, 106, .55);
+  border-radius: 34px;
+  background: linear-gradient(145deg, #fff5f8, #f4d6e1);
+  color: var(--proposal-maroon);
+  box-shadow:
+    0 18px 40px rgba(128, 15, 53, .14),
+    0 0 0 6px rgba(255, 228, 238, 0.72),
+    inset 0 2px 5px rgba(255, 255, 255, .9);
+}
+
+.proposal-envelope::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 38px;
+  border: 1.5px solid rgba(236, 72, 153, 0.35);
+  animation: envelopeHalo 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes envelopeHalo {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.proposal-envelope-heart {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  color: var(--proposal-maroon-soft);
+}
+
+/* Typography */
+.proposal-eyebrow {
+  margin: 0 0 15px;
+  color: var(--proposal-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+}
+
+.proposal-content h1 {
+  margin: 0 0 21px;
+  color: var(--proposal-maroon-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 47px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.proposal-description {
+  max-width: 430px;
+  margin: 0 auto 27px;
+  color: var(--proposal-text);
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+/* Buttons */
+.proposal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 350px;
+  min-height: 51px;
+  padding: 14px 22px;
+  border-radius: 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease,
+    border-color .25s ease;
+}
+
+.proposal-button:hover {
+  transform: translateY(-3px);
+}
+
+.proposal-button:active {
+  transform: translateY(-1px) scale(.985);
+}
+
+.proposal-button-primary {
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: linear-gradient(120deg, #c66e8d, #801f43 65%, #59132e);
+  color: white;
+  box-shadow:
+    0 12px 28px rgba(128, 15, 53, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+
+.proposal-button-primary:hover {
+  box-shadow:
+    0 17px 35px rgba(128, 15, 53, .27),
+    inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+.proposal-button-secondary {
+  border: 1px solid rgba(163, 77, 108, .25);
+  background: rgba(255, 241, 246, .9);
+  color: var(--proposal-maroon);
+}
+
+.proposal-button-secondary:hover {
+  border-color: rgba(163, 77, 108, .5);
+  background: #fbe4ec;
+}
+
+.proposal-footnote {
+  max-width: 360px;
+  margin: 22px 0 0;
+  color: #a17d8c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Letter page */
+.proposal-letter {
+  align-items: stretch;
+  text-align: left;
+}
+
+.proposal-letter .proposal-eyebrow,
+.proposal-letter h1 {
+  text-align: center;
+}
+
+.proposal-letter .proposal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #db2777;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+/* Royal Wax Seal Emblem */
+.proposal-mini-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #db2777);
+  color: #ffffff;
+  box-shadow:
+    0 10px 25px rgba(219, 39, 119, 0.32),
+    0 0 0 6px rgba(255, 225, 237, 0.75);
+}
+
+.proposal-mini-icon-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(236, 72, 153, 0.45);
+  animation: pulseMiniRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseMiniRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.proposal-disty-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 4.8vw, 42px) !important;
+  color: #881337 !important;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.proposal-letter-text {
+  position: relative;
+  margin: 0 0 25px;
+  padding: 28px 30px;
+  border: 1.5px solid rgba(244, 114, 182, 0.35);
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 248, 252, 0.97)),
+    repeating-linear-gradient(transparent,
+      transparent 31px,
+      rgba(219, 39, 119, 0.05) 32px);
+  color: #6b3e52;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 2.05;
+  box-shadow:
+    0 12px 32px rgba(190, 80, 130, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.proposal-letter-corner-sparkle {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: rgba(244, 114, 182, 0.7);
+  font-size: 16px;
+}
+
+.proposal-letter-text p {
+  margin: 0 0 17px;
+}
+
+.proposal-letter-text p:last-child {
+  margin-bottom: 0;
+}
+
+.proposal-button-pulse {
+  animation: buttonPulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes buttonPulseGlow {
+  0%, 100% {
+    box-shadow: 0 12px 28px rgba(128, 15, 53, 0.2), 0 0 0 0 rgba(236, 72, 153, 0.4);
+  }
+  50% {
+    box-shadow: 0 16px 36px rgba(128, 15, 53, 0.3), 0 0 0 7px rgba(236, 72, 153, 0.22);
+  }
+}
+
+.proposal-letter .proposal-button {
+  align-self: center;
+}
+
+/* Back button */
+.proposal-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 9px 16px;
+  border: 1px solid rgba(236, 72, 153, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 245, 248, 0.95);
+  color: #881337;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(190, 80, 130, 0.08);
+}
+
+.proposal-back-button:hover {
+  background: #ffe4ee;
+  border-color: rgba(236, 72, 153, 0.5);
+  transform: translateX(-3px);
+  box-shadow: 0 5px 14px rgba(190, 80, 130, 0.15);
+}
+
+/* Question and result icons */
+.proposal-big-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(201, 163, 106, .5);
+  border-radius: 32px;
+  background: linear-gradient(145deg, #fff1f6, #f0c6d7);
+  color: var(--proposal-maroon);
+  box-shadow:
+    0 15px 35px rgba(128, 15, 53, .12),
+    inset 0 2px 5px rgba(255, 255, 255, .8);
+}
+
+.proposal-question-title {
+  font-size: clamp(30px, 5vw, 43px) !important;
+}
+
+.proposal-choice-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+}
+
+.proposal-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 5px 0 25px;
+  color: #916f7d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.proposal-signature strong {
+  color: var(--proposal-maroon);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* Closing 17th Cat Illustration & Stage */
+.proposal-closing-page {
+  padding-top: 38px;
+}
+
+.proposal-closing-cat-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 22px;
+}
+
+.proposal-closing-cat-card {
+  position: relative;
+  width: min(100%, 270px);
+  border-radius: 26px;
+  padding: 5px;
+  background: linear-gradient(145deg, #fde68a 0%, #f9a8d4 52%, #f472b6 100%);
+  box-shadow:
+    0 18px 42px rgba(157, 23, 77, 0.18),
+    0 0 28px rgba(251, 191, 36, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.proposal-closing-cat-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  object-fit: cover;
+  user-select: none;
+}
+
+.proposal-closing-cat-badge {
+  margin-top: -12px;
+  position: relative;
+  z-index: 2;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fffdf7, #fff1f5);
+  border: 1.5px solid rgba(236, 72, 153, 0.35);
+  color: #881337;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 8px 20px rgba(157, 23, 77, 0.14);
+}
+
+.cat-sparkle {
+  position: absolute;
+  z-index: 3;
+  font-size: 20px;
+  pointer-events: none;
+  user-select: none;
+  animation: catSparklePop 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 6px rgba(244, 114, 182, 0.4));
+}
+
+.cat-sparkle-left {
+  top: -10px;
+  left: -12px;
+}
+
+.cat-sparkle-right {
+  top: -12px;
+  right: -12px;
+  animation-delay: 0.7s;
+}
+
+.cat-sparkle-bottom {
+  bottom: 24px;
+  right: -14px;
+  font-size: 18px;
+  animation-delay: 1.3s;
+}
+
+@keyframes catSparklePop {
+  0% {
+    transform: translateY(0) scale(0.85) rotate(-8deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-7px) scale(1.2) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+/* Closing buttons */
+.proposal-closing-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.proposal-closing-actions .proposal-button {
+  width: 100%;
+  max-width: 350px;
+  margin: 0;
+}
+
+/* Footer */
+.proposal-footer {
+  position: absolute;
+  bottom: 23px;
+  z-index: 2;
+  color: #7d425a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-align: center;
+  transition: color 0.8s ease;
+}
+
+.proposal-footer span {
+  padding: 0 7px;
+  color: var(--proposal-maroon-soft);
+  transition: color 0.8s ease;
+}
+
+.proposal-footer.is-fairytale {
+  color: rgba(243, 213, 255, 0.88);
+  text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+}
+
+.proposal-footer.is-fairytale span {
+  color: #f472b6;
+}
+
+.proposal-button:focus-visible,
+.proposal-back-button:focus-visible {
+  outline: 3px solid var(--proposal-gold);
+  outline-offset: 4px;
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .proposal-page {
+    justify-content: flex-start;
+    min-height: 100svh;
+    padding: 30px 13px 75px;
+  }
+
+  .proposal-card {
+    max-width: 100%;
+    border-radius: 27px;
+  }
+
+  .proposal-card::before {
+    inset: 7px;
+    border-radius: 21px;
+  }
+
+  .proposal-content {
+    padding: 38px 21px;
+    border-radius: 24px;
+  }
+
+  .proposal-content::before {
+    top: 17px;
+    left: 17px;
+  }
+
+  .proposal-content::after {
+    right: 17px;
+    bottom: 17px;
+  }
+
+  .proposal-date {
+    margin-bottom: 27px;
+    padding: 9px 13px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .proposal-envelope {
+    width: 100px;
+    height: 100px;
+    border-radius: 28px;
+  }
+
+  .proposal-content h1 {
+    font-size: clamp(29px, 8vw, 37px);
+  }
+
+  .proposal-description,
+  .proposal-letter-text {
+    font-size: 13px;
+  }
+
+  .proposal-letter-text {
+    padding: 22px 18px;
+    line-height: 1.9;
+  }
+
+  .proposal-mini-icon {
+    width: 57px;
+    height: 57px;
+    border-radius: 19px;
+  }
+
+  .proposal-big-heart {
+    width: 94px;
+    height: 94px;
+    border-radius: 28px;
+  }
+
+  .proposal-button {
+    max-width: 100%;
+    min-height: 49px;
+    font-size: 12px;
+  }
+
+  .proposal-floating-item {
+    font-size: 20px;
+  }
+
+  .proposal-bokeh {
+    transform: scale(0.65);
+    opacity: 0.45;
+  }
+
+  .fairytale-moon {
+    top: 14px;
+    left: 16px;
+    transform: scale(0.72);
+  }
+
+  .proposal-music-pill {
+    top: 14px;
+    right: 14px;
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+
+  .proposal-footer {
+    bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .proposal-button,
+  .proposal-back-button {
+    transition: none;
+  }
+}
+
+
+/* =================================
+   PREMIUM CARD ANIMATIONS
+================================= */
+
+.proposal-card {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+  will-change: transform, opacity;
+  transition:
+    box-shadow .5s ease,
+    border-color .5s ease;
+}
+
+.proposal-card:hover {
+  border-color: rgba(201, 163, 106, .8);
+  box-shadow:
+    0 40px 100px rgba(91, 20, 48, .17),
+    0 15px 40px rgba(128, 15, 53, .09),
+    0 0 35px rgba(233, 169, 189, .12);
+}
+
+.proposal-card.is-fairytale {
+  animation: fairytaleCardAura 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes fairytaleCardAura {
+  0% {
+    box-shadow:
+      0 34px 95px rgba(10, 4, 24, 0.55),
+      0 0 42px rgba(244, 114, 182, 0.22),
+      0 0 0 1px rgba(254, 243, 199, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+  100% {
+    box-shadow:
+      0 34px 95px rgba(10, 4, 24, 0.6),
+      0 0 65px rgba(251, 191, 36, 0.24),
+      0 0 90px rgba(232, 121, 249, 0.24),
+      0 0 0 1px rgba(254, 243, 199, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* Transisi isi setiap halaman */
+.proposal-content {
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Dekorasi sudut */
+.proposal-content::before {
+  animation: proposalOrnamentOne 4s ease-in-out infinite;
+}
+
+.proposal-content::after {
+  animation: proposalOrnamentTwo 4.5s ease-in-out infinite;
+}
+
+@keyframes proposalOrnamentOne {
+
+  0%,
+  100% {
+    opacity: .45;
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(35deg) scale(1.2);
+  }
+}
+
+@keyframes proposalOrnamentTwo {
+
+  0%,
+  100% {
+    opacity: .45;
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(-35deg) scale(1.2);
+  }
+}
+
+/* Efek tombol lebih responsif */
+.proposal-button,
+.proposal-back-button {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.proposal-button-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(100deg,
+      transparent,
+      rgba(255, 255, 255, .2),
+      transparent);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+
+.proposal-button-primary:hover::before {
+  left: 150%;
+}
+
+/* Ikon mini */
+.proposal-mini-icon {
+  animation: proposalIconFloat 4s ease-in-out infinite;
+}
+
+@keyframes proposalIconFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Kurangi animasi untuk pengguna yang memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .proposal-card,
+  .proposal-card.is-fairytale,
+  .proposal-content::before,
+  .proposal-content::after,
+  .proposal-mini-icon,
+  .proposal-envelope::after,
+  .proposal-aurora-orb,
+  .proposal-mist-glow,
+  .proposal-bokeh,
+  .proposal-light-mote,
+  .proposal-celestial-sparkle,
+  .proposal-floating-item,
+  .proposal-fairytale-curtain,
+  .fairytale-nebula,
+  .fairytale-orbital-arc,
+  .fairytale-moon,
+  .fairytale-star,
+  .fairytale-meteor,
+  .fairytale-firefly,
+  .fairytale-motif-item,
+  .cat-sparkle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.proposal-question-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 20px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top, #ffe1ec, transparent 55%),
+    linear-gradient(145deg, #fff8fa, #f9e2eb, #f4d1df);
+}
+
+.proposal-floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.proposal-floating-hearts span {
+  position: absolute;
+  bottom: -30px;
+  left: calc((var(--heart-index, 1) * 8%) + 2%);
+  color: #c04b78;
+  font-size: 22px;
+  opacity: 0;
+}
+
+.proposal-floating-hearts span:nth-child(2n) {
+  color: #8f294f;
+  font-size: 30px;
+}
+
+.proposal-floating-hearts span:nth-child(3n) {
+  color: #e6a5bd;
+  font-size: 17px;
+}
+
+.proposal-question-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+
+.proposal-question-heart {
+  color: #a83260;
+  font-size: 65px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 8px 15px #d98ba9);
+}
+
+.proposal-question-content>p:first-of-type {
+  color: #a83260;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.proposal-question-content h2 {
+  color: #70243f;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 5vw, 40px);
+  line-height: 1.35;
+  margin: 20px 0;
+}
+
+.proposal-question-description {
+  color: #875568;
+  line-height: 1.8;
+  margin: 20px auto 30px;
+  max-width: 400px;
+}
+
+.proposal-question-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: 340px;
+  margin: auto;
+}
+
+.proposal-question-buttons button {
+  padding: 15px 22px;
+  border-radius: 50px;
+  border: 1px solid #d99ab2;
+  background: linear-gradient(135deg, #a83260, #762441);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.proposal-question-buttons button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #a8326040;
+}
+
+.proposal-question-buttons button:last-child {
+  background: #fff;
+  color: #873451;
+}
+
+
+/* DONGENG KERAJAAN DISTY */
+.proposal-story-frame {
+  position: relative;
+  width: 100%;
+  padding: 28px 24px;
+  margin-top: 20px;
+  border: 1px solid rgba(177, 100, 125, 0.2);
+  border-radius: 24px;
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 240, 245, 0.94));
+  box-shadow:
+    inset 0 0 25px rgba(190, 112, 140, 0.06),
+    0 12px 35px rgba(105, 35, 62, 0.08);
+  overflow: hidden;
+}
+
+.proposal-story-frame::before,
+.proposal-story-frame::after {
+  content: '✦';
+  position: absolute;
+  color: #bd8295;
+  font-size: 23px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.proposal-story-frame::before {
+  top: 12px;
+  left: 15px;
+}
+
+.proposal-story-frame::after {
+  right: 15px;
+  bottom: 12px;
+}
+
+.proposal-story-text {
+  position: relative;
+  z-index: 1;
+  margin: 24px auto;
+  max-width: 510px;
+  text-align: center;
+}
+
+.proposal-story-text p {
+  margin: 0 0 17px;
+  color: #694052;
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+.proposal-story-text p:last-child {
+  color: #a34e70;
+  font-weight: 600;
+}
+
+.proposal-ekhem {
+  position: relative;
+  z-index: 2;
+  margin: 25px auto;
+  padding: 17px;
+  max-width: 420px;
+  text-align: center;
+  border-radius: 17px;
+  background: linear-gradient(135deg,
+      rgba(255, 226, 237, 0.9),
+      rgba(255, 245, 248, 0.95));
+  border: 1px dashed rgba(177, 83, 119, 0.4);
+}
+
+.proposal-ekhem>span:first-child {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+.proposal-ekhem p {
+  margin: 0 0 7px;
+  color: #963c60;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.proposal-ekhem>span:last-child {
+  color: #795568;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.proposal-final-question {
+  position: relative;
+  z-index: 2;
+  margin-top: 30px;
+  padding: 25px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(183, 105, 135, 0.3);
+  background: linear-gradient(135deg,
+      #fff8fb,
+      #ffeaf2,
+      #fff5f8);
+  box-shadow:
+    0 10px 30px rgba(139, 54, 87, 0.12),
+    inset 0 0 18px rgba(255, 255, 255, 0.8);
+}
+
+.proposal-question-sparkle {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #c28a4d;
+  font-size: 25px;
+}
+
+.proposal-final-question .proposal-question-title {
+  margin: 10px auto 20px;
+  color: #873d5b;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.proposal-final-question .proposal-description {
+  margin: 15px auto;
+  max-width: 450px;
+}
+
+.proposal-final-question .proposal-choice-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.proposal-final-question .proposal-button {
+  width: 100%;
+  max-width: 370px;
+}
+
+.proposal-question-page {
+  height: auto;
+  overflow: visible;
+}
+
+.proposal-question-page .proposal-final-question {
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .proposal-story-frame {
+    padding: 23px 15px;
+  }
+
+  .proposal-story-text p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .proposal-ekhem {
+    padding: 15px 12px;
+  }
+
+  .proposal-final-question {
+    padding: 22px 13px;
+  }
+
+  .proposal-final-question .proposal-question-title {
+    font-size: clamp(23px, 6vw, 32px);
+  }
+}
+
+
+/* =========================================
+   FAIRY TALE STORY - TYPEWRITER
+========================================= */
+
+.proposal-question-page {
+  min-height: 500px;
+  height: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 45px 25px;
+}
+
+.proposal-story-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 20px;
+  padding: 28px 24px;
+  border: 1px solid rgba(177, 100, 125, 0.2);
+  border-radius: 24px;
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.97),
+      rgba(255, 240, 245, 0.96));
+  box-shadow:
+    inset 0 0 25px rgba(190, 112, 140, 0.06),
+    0 12px 35px rgba(105, 35, 62, 0.08);
+}
+
+.proposal-story-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #a34e70;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.proposal-story-heading span:first-child,
+.proposal-story-heading span:last-child {
+  font-size: 22px;
+}
+
+.proposal-story-text {
+  position: relative;
+  z-index: 1;
+  min-height: 100px;
+  margin: 0 auto;
+  max-width: 510px;
+  color: #694052;
+  font-size: 15px;
+  line-height: 1.95;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.proposal-story-typed {
+  white-space: pre-wrap;
+}
+
+.proposal-story-text .proposal-typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #a34e70;
+  animation: proposalCursorBlink 0.7s infinite;
+}
+
+@keyframes proposalCursorBlink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* EKHEM */
+.proposal-ekhem {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  margin: 28px auto 5px;
+  padding: 20px 18px;
+  text-align: center;
+  border-radius: 19px;
+  background: linear-gradient(135deg,
+      rgba(255, 226, 237, 0.95),
+      rgba(255, 245, 248, 0.98));
+  border: 1px dashed rgba(177, 83, 119, 0.4);
+  box-shadow: 0 8px 25px rgba(139, 54, 87, 0.08);
+}
+
+.proposal-ekhem>span:first-child {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.proposal-ekhem p {
+  margin: 0 0 9px;
+  color: #963c60;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.proposal-ekhem>span:last-child {
+  color: #795568;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ADEGAN PENASARAN */
+.proposal-suspense {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 23px 18px;
+  border: 1px solid rgba(201, 163, 106, 0.4);
+  border-radius: 20px;
+  background: linear-gradient(145deg,
+      #fffdf7,
+      #fff0f5);
+  box-shadow: 0 12px 30px rgba(105, 35, 62, 0.08);
+  text-align: center;
+}
+
+.proposal-suspense>span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.proposal-suspense p {
+  margin: 0 0 10px;
+  color: #873d5b;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.proposal-suspense>span:not(:first-child) {
+  color: #795568;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.proposal-suspense-dots {
+  margin-top: 15px;
+  color: #c28a4d;
+  letter-spacing: 8px;
+}
+
+/* PERTANYAAN UTAMA */
+.proposal-final-question {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: 28px;
+  margin-bottom: 15px;
+  padding: 30px 20px;
+  border: 1px solid rgba(183, 105, 135, 0.3);
+  border-radius: 22px;
+  background: linear-gradient(135deg,
+      #fff8fb,
+      #ffeaf2,
+      #fff5f8);
+  box-shadow:
+    0 12px 35px rgba(139, 54, 87, 0.13),
+    inset 0 0 18px rgba(255, 255, 255, 0.8);
+}
+
+.proposal-question-reveal {
+  margin: 8px 0 15px;
+  color: #c28a4d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.proposal-final-question .proposal-question-title {
+  margin: 10px auto 20px;
+  color: #873d5b;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 5vw, 39px);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.proposal-final-question .proposal-description {
+  margin: 15px auto;
+  max-width: 450px;
+}
+
+.proposal-final-question .proposal-choice-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.proposal-final-question .proposal-button {
+  width: 100%;
+  max-width: 370px;
+}
+
+@media (max-width: 600px) {
+  .proposal-question-page {
+    padding: 35px 15px;
+  }
+
+  .proposal-story-frame {
+    padding: 22px 15px;
+  }
+
+  .proposal-story-text {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .proposal-story-heading {
+    font-size: 16px;
+  }
+
+  .proposal-ekhem {
+    padding: 17px 12px;
+  }
+
+  .proposal-suspense {
+    padding: 20px 13px;
+  }
+
+  .proposal-final-question {
+    padding: 24px 14px;
+  }
+
+  .proposal-final-question .proposal-question-title {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+}
+
+
+/* =========================================
+   DEAR DISTY - MYSTERY REVEAL DESIGN
+========================================= */
+
+.proposal-question-page {
+  height: auto;
+  min-height: 500px;
+  overflow: visible;
+  padding-bottom: 45px;
+}
+
+.proposal-story-typed {
+  white-space: pre-line;
+  display: block;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  line-height: 1.95;
+  color: #70465a;
+  font-size: 15px;
+}
+
+.proposal-suspense {
+  position: relative;
+  width: min(100%, 480px);
+  margin: 28px auto 10px;
+  padding: 30px 25px;
+  text-align: center;
+  border: 1px solid rgba(190, 105, 139, 0.3);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at top, rgba(255, 220, 235, 0.8), transparent 70%),
+    linear-gradient(145deg, #fff9fc, #fff0f6);
+  box-shadow:
+    0 15px 40px rgba(140, 65, 100, 0.12),
+    inset 0 0 25px rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.proposal-suspense::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(184, 104, 137, 0.4);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.proposal-mystery-icon,
+.proposal-mystery-seal {
+  display: block;
+  position: relative;
+  z-index: 1;
+  font-size: 38px;
+  margin-bottom: 13px;
+}
+
+.proposal-mystery-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  color: #8c3f61;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.proposal-mystery-description {
+  display: block;
+  position: relative;
+  z-index: 1;
+  max-width: 370px;
+  margin: 0 auto;
+  color: #795669;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.proposal-mystery-button {
+  position: relative;
+  z-index: 2;
+  margin: 24px auto 0;
+  min-width: 210px;
+  box-shadow: 0 8px 22px rgba(164, 72, 112, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+.proposal-mystery-button:hover {
+  box-shadow: 0 12px 28px rgba(164, 72, 112, 0.3);
+}
+
+.proposal-mystery-dots {
+  margin-top: 18px;
+  color: #c17b9a;
+  letter-spacing: 9px;
+  font-size: 18px;
+}
+
+.proposal-mystery-card {
+  margin-top: 35px;
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.proposal-final-question {
+  position: relative;
+  width: min(100%, 540px);
+  margin: 35px auto 15px;
+  padding: 38px 25px;
+  text-align: center;
+  border: 1px solid rgba(190, 105, 139, 0.35);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 218, 233, 0.85), transparent 55%),
+    linear-gradient(145deg, #fffafd, #fff0f6);
+  box-shadow:
+    0 18px 50px rgba(140, 65, 100, 0.14),
+    inset 0 0 30px rgba(255, 255, 255, 0.9);
+}
+
+.proposal-final-question::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed rgba(184, 104, 137, 0.35);
+  border-radius: 21px;
+  pointer-events: none;
+}
+
+.proposal-question-title {
+  position: relative;
+  z-index: 1;
+  color: #963e65;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+  text-shadow: 0 3px 15px rgba(190, 105, 139, 0.15);
+}
+
+.proposal-final-question .proposal-description {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 22px auto;
+  color: #795669;
+  line-height: 1.9;
+}
+
+.proposal-choice-list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.proposal-choice-list .proposal-button {
+  width: min(100%, 320px);
+  justify-content: center;
+}
+
+.proposal-question-reveal {
+  color: #b16a89;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .proposal-suspense {
+    padding: 25px 18px;
+    margin-top: 22px;
+  }
+
+  .proposal-mystery-title {
+    font-size: 20px;
+  }
+
+  .proposal-mystery-description {
+    font-size: 13px;
+  }
+
+  .proposal-final-question {
+    padding: 30px 17px;
+    margin-top: 25px;
+  }
+
+  .proposal-question-title {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .proposal-story-typed {
+    font-size: 14px;
+  }
+}
+
+
+/* DONGENG TYPEWRITER */
+.proposal-story-text {
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.proposal-story-typed {
+  display: inline;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  line-height: 1.9;
+}
+
+.proposal-story-typed .proposal-typing-cursor {
+  display: inline;
+  margin-left: 2px;
+  animation: proposalCursorBlink 0.8s steps(2, start) infinite;
+  font-weight: 700;
+  color: #b84f78;
+}
+
+@keyframes proposalCursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* JEDA DAN TAMPILAN CARD MISTERI */
+.proposal-suspense {
+  position: relative;
+  z-index: 2;
+  margin-top: 25px;
+}
+
+/* PIN LOCK SCREEN */
+.proposal-pin-page {
+  text-align: center;
+  align-items: center;
+}
+
+.proposal-pin-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 25px;
+  border: 1px solid rgba(201, 163, 106, .5);
+  border-radius: 30px;
+  background: linear-gradient(145deg, #fff1f6, #f0c6d7);
+  color: var(--proposal-maroon);
+  box-shadow: 0 15px 35px rgba(128, 15, 53, .12);
+}
+
+.proposal-pin-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 350px;
+  margin: 25px auto 0;
+}
+
+.proposal-pin-form input {
+  width: 100%;
+  padding: 17px 20px;
+  border: 1px solid #e5b7c8;
+  border-radius: 16px;
+  outline: none;
+  background: #fff9fb;
+  color: var(--proposal-maroon);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 9px;
+  text-align: center;
+  transition: .25s ease;
+}
+
+.proposal-pin-form input:focus {
+  border-color: var(--proposal-maroon-soft);
+  box-shadow: 0 0 0 4px rgba(163, 77, 108, .1);
+}
+
+.proposal-pin-form input::placeholder {
+  color: #c39aaa;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.proposal-pin-form .proposal-button {
+  width: 100%;
+  margin: 0;
+}
+
+.proposal-pin-error {
+  margin: 0;
+  color: #c0395b;
+  font-size: 13px;
+  font-weight: 600;
+  animation: pinErrorShake .3s ease;
+}
+
+@keyframes pinErrorShake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 560px) {
+  .proposal-pin-page {
+    padding: 42px 20px;
+  }
+
+  .proposal-pin-icon {
+    width: 85px;
+    height: 85px;
+  }
+
+  .proposal-pin-form {
+    max-width: 100%;
+  }
+}
+
+/* =====================================================
+   DEAR DISTY — NUMERIC PIN KEYPAD
+===================================================== */
+
+.pin-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-card {
+  width: 100%;
+  max-width: 540px;
+  padding: 38px 32px 30px;
+  text-align: center;
+  border: 1px solid rgba(128, 15, 53, 0.15);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 20px 60px rgba(128, 15, 53, 0.09);
+}
+
+.pin-hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  color: #a8325b;
+}
+
+.pin-eyebrow {
+  margin: 0 0 18px;
+  color: #800f35;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.pin-title {
+  margin: 0 0 12px !important;
+  color: #171717 !important;
+  font-family: 'Segoe UI', sans-serif !important;
+  font-size: 27px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.pin-subtitle {
+  margin: 0 auto 12px;
+  color: #858585;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Enam lingkaran indikator PIN */
+.pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 22px;
+  margin: 0 auto 14px;
+}
+
+.pin-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #c73570;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pin-dot.filled {
+  background: #a8325b;
+  border-color: #a8325b;
+}
+
+/* Grid angka 3 kolom */
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pin-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 62px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  background: #fff0f5;
+  color: #171717;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.pin-key:hover {
+  background: #fbe0e9;
+  border-color: #edc5d3;
+}
+
+.pin-key:active {
+  transform: scale(0.95);
+}
+
+.pin-key:focus-visible {
+  outline: 3px solid rgba(168, 50, 91, 0.3);
+  outline-offset: 2px;
+}
+
+.pin-action-key {
+  font-size: 27px;
+}
+
+.pin-submit-key {
+  color: #800f35;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.pin-error {
+  margin: 15px 0 0;
+  color: #c73570;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pin-footer {
+  margin: 13px 0 0;
+  color: #929292;
+  font-size: 13px;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+  .pin-screen {
+    padding: 16px 12px;
+  }
+
+  .pin-card {
+    padding: 30px 18px 24px;
+    border-radius: 24px;
+  }
+
+  .pin-eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  .pin-title {
+    font-size: 24px !important;
+  }
+
+  .pin-subtitle {
+    font-size: 13px;
+  }
+
+  .pin-dots {
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+
+  .pin-dot {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pin-keypad {
+    gap: 8px;
+  }
+
+  .pin-key {
+    min-height: 58px;
+    border-radius: 14px;
+    font-size: 20px;
+  }
+
+  .pin-action-key,
+  .pin-submit-key {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 340px) {
+  .pin-card {
+    padding: 25px 13px 20px;
+  }
+
+  .pin-key {
+    min-height: 52px;
+  }
+
+  .pin-dots {
+    gap: 8px;
+  }
+}

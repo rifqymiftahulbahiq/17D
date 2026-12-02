@@ -1,0 +1,1392 @@
+/* =========================================
+   A LITTLE UNIVERSE FOR DISTY
+   COSMIC & CELESTIAL ANIMATIONS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.universe-page {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 35px 20px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  z-index: 2147483647 !important;
+  background:
+    radial-gradient(ellipse at 50% 40%, #301f56 0%, transparent 52%),
+    radial-gradient(ellipse at 15% 15%, #3a1c58 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 85%, #24194d 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 85%, #38124d 0%, transparent 45%),
+    linear-gradient(150deg, #070514, #120c2b 48%, #180d38 80%, #080616);
+  color: #fff;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  isolation: isolate;
+}
+
+/* =========================================
+   DYNAMIC NEBULAE (GPU ACCELERATED, ZERO BLUR LAG)
+========================================= */
+
+.universe-nebula {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.nebula-one {
+  top: -160px;
+  left: -80px;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 70%);
+  animation: nebulaFloat 18s ease-in-out infinite alternate;
+}
+
+.nebula-two {
+  right: -140px;
+  bottom: -160px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(121, 40, 202, 0.26) 0%, rgba(121, 40, 202, 0.08) 50%, transparent 70%);
+  animation: nebulaFloat 20s ease-in-out infinite alternate -5s;
+}
+
+.nebula-three {
+  top: 28%;
+  left: 32%;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(192, 38, 211, 0.16) 0%, rgba(192, 38, 211, 0.04) 50%, transparent 70%);
+  animation: nebulaFloat 15s ease-in-out infinite alternate -8s;
+}
+
+.nebula-center-glow {
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.22) 0%, rgba(147, 51, 234, 0.1) 45%, transparent 70%);
+  animation: nebulaBreathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(45px, 30px) scale(1.12);
+  }
+}
+
+@keyframes nebulaBreathe {
+  0% {
+    opacity: 0.14;
+    transform: translateX(-50%) scale(0.95);
+  }
+  100% {
+    opacity: 0.26;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* =========================================
+   TWINKLING STARS & STARDUST (GPU-ACCELERATED)
+========================================= */
+
+.universe-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.universe-star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 5px #ffffff, 0 0 10px #c084fc;
+  animation: starTwinkle 3.2s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.7) translateZ(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.4) translateZ(0);
+  }
+}
+
+/* Floating Stardust Motes */
+.universe-stardust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.universe-stardust {
+  position: absolute;
+  color: #f0abfc;
+  opacity: 0.45;
+  text-shadow: 0 0 8px #e879f9, 0 0 18px #c084fc;
+  animation: stardustRise ease-in-out infinite alternate;
+}
+
+@keyframes stardustRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-45px) translateX(15px) scale(1.2);
+  }
+  100% {
+    transform: translateY(-90px) translateX(-15px) scale(0.85);
+    opacity: 0.25;
+  }
+}
+
+/* =========================================
+   SHOOTING STARS / METEORS
+========================================= */
+
+.universe-meteors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.universe-meteor {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  animation: meteorStreak linear infinite;
+}
+
+.meteor-head {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 6px #ffffff,
+    0 0 12px #f472b6,
+    0 0 24px #c084fc,
+    0 0 40px #a855f7;
+  flex-shrink: 0;
+}
+
+.meteor-tail {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(244, 114, 182, 0.8) 25%,
+    rgba(192, 132, 252, 0.5) 60%,
+    transparent 100%
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(232, 121, 249, 0.6);
+}
+
+.meteor-bright .meteor-head {
+  width: 6px;
+  height: 6px;
+  box-shadow:
+    0 0 8px #ffffff,
+    0 0 16px #f472b6,
+    0 0 30px #e879f9,
+    0 0 55px #a855f7;
+}
+
+.meteor-bright .meteor-tail {
+  height: 2.8px;
+  box-shadow: 0 0 14px rgba(240, 171, 252, 0.85);
+}
+
+@keyframes meteorStreak {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(60px, 45px) scale(1);
+  }
+  24% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0;
+    transform: translate(360px, 260px) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(360px, 260px) scale(0.9);
+  }
+}
+
+/* =========================================
+   TOP PILLS (BACK & REPLAY)
+========================================= */
+
+.universe-back-pill,
+.universe-replay-pill,
+.universe-skip-pill {
+  position: absolute;
+  top: 24px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(216, 180, 254, 0.45);
+  color: #f3d5ff;
+  backdrop-filter: blur(8px);
+  transition: all 0.28s ease;
+}
+
+.universe-back-pill {
+  left: 24px;
+}
+
+.universe-replay-pill,
+.universe-skip-pill {
+  right: 24px;
+}
+
+.universe-back-pill:hover,
+.universe-replay-pill:hover,
+.universe-skip-pill:hover {
+  background: rgba(168, 85, 247, 0.35);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.4);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.universe-content {
+  position: relative;
+  z-index: 2;
+  width: 100% !important;
+  max-width: 850px !important;
+  margin: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+/* Status Label */
+.universe-label {
+  color: #d8b4fe;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-bottom: 16px;
+  transition: all 0.4s ease;
+  animation: fadeUp 1s ease both;
+}
+
+.universe-label-forming {
+  color: #f0abfc;
+  text-shadow: 0 0 12px #e879f9, 0 0 24px #a855f7;
+}
+
+/* Moon */
+.universe-moon {
+  color: #f3d5ff;
+  font-size: 54px;
+  line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: 0 0 22px #c084fc, 0 0 50px #a855f7;
+  animation: moonFloat 5s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* =========================================
+   HEART CONSTELLATION & OPENING VORTEX
+========================================= */
+
+.constellation-wrapper {
+  position: relative;
+  width: min(100%, 390px);
+  margin: 0 auto 5px;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.heart-constellation {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Galaxy Swirl Group */
+.galaxy-swirl-group {
+  transform-origin: 165px 112px;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.galaxy-swirl-group.is-swirl {
+  animation: galaxySpin 2.4s linear infinite;
+}
+
+.galaxy-swirl-group.is-morph,
+.galaxy-swirl-group.is-connect,
+.galaxy-swirl-group.is-complete {
+  transform: rotate(0deg);
+}
+
+@keyframes galaxySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Vortex orbital rings during swirl */
+.vortex-ring {
+  fill: none;
+  stroke: rgba(192, 132, 252, 0.35);
+  stroke-width: 0.8;
+  stroke-dasharray: 4 6;
+  opacity: 0.35;
+  transform-origin: 165px 112px;
+}
+
+.ring-inner {
+  stroke: #f472b6;
+  animation: vortexRingSpin 6s linear infinite reverse;
+}
+
+.ring-outer {
+  stroke: #c084fc;
+  animation: vortexRingSpin 9s linear infinite;
+}
+
+@keyframes vortexRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Star Dots: glide from orbit circle to heart coordinates */
+.constellation-dot {
+  fill: #f5d0fe;
+  transition:
+    cx 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    cy 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    r 0.4s ease,
+    fill 0.4s ease;
+  filter: drop-shadow(0 0 6px #d8b4fe);
+}
+
+.constellation-glow {
+  fill: #c084fc;
+  opacity: 0.18;
+  transition:
+    cx 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    cy 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    r 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.is-complete .constellation-dot {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #f0abfc);
+}
+
+/* Constellation Lines */
+.constellation-line {
+  stroke: #e9b8ff;
+  stroke-width: 0.9;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.is-connect .constellation-line,
+.is-complete .constellation-line {
+  opacity: 0.65;
+  filter: drop-shadow(0 0 5px #c084fc);
+  animation: lineGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes lineGlow {
+  0% {
+    opacity: 0.4;
+    stroke: #d8b4fe;
+  }
+  100% {
+    opacity: 0.85;
+    stroke: #f0abfc;
+  }
+}
+
+/* Outer Heart Outline */
+.heart-outline {
+  fill: transparent;
+  stroke: #f0abfc;
+  stroke-width: 1.6;
+  stroke-dasharray: 650;
+  stroke-dashoffset: 650;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.is-complete .heart-outline {
+  opacity: 1;
+  fill: rgba(192, 132, 252, 0.06);
+  filter: drop-shadow(0 0 8px #c084fc) drop-shadow(0 0 20px #a855f7);
+  animation: drawHeart 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawHeart {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Celestial Heartbeat Breathing when Completed */
+.constellation-wrapper.is-complete {
+  animation: celestialHeartbeat 2.8s ease-in-out infinite;
+}
+
+@keyframes celestialHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.45));
+  }
+  30% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 24px rgba(244, 114, 182, 0.75)) drop-shadow(0 0 45px rgba(168, 85, 247, 0.6));
+  }
+  50% {
+    transform: scale(1.015);
+  }
+  70% {
+    transform: scale(1.048);
+    filter: drop-shadow(0 0 28px rgba(232, 121, 249, 0.85)) drop-shadow(0 0 55px rgba(168, 85, 247, 0.7));
+  }
+}
+
+/* Orbit Floating Charms */
+.orbit {
+  position: absolute;
+  color: #e9b8ff;
+  font-size: 24px;
+  text-shadow: 0 0 12px #c084fc;
+  animation: orbitFloat 4s ease-in-out infinite;
+}
+
+.orbit-one {
+  top: 12%;
+  left: 8%;
+}
+
+.orbit-two {
+  top: 40%;
+  right: 8%;
+  animation-delay: -1s;
+}
+
+.orbit-three {
+  bottom: 10%;
+  right: 18%;
+  animation-delay: -2s;
+}
+
+@keyframes orbitFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(18deg);
+  }
+}
+
+/* =========================================
+   UNIVERSE MESSAGE (ORCHESTRATED CELESTIAL REVEAL)
+========================================= */
+
+.universe-message {
+  position: relative;
+  width: 100%;
+}
+
+/* 1. Cosmic Subtitle Whisper */
+.universe-subtitle {
+  color: #e9d5ff;
+  font-family: Georgia, serif;
+  font-size: 14.5px;
+  font-style: italic;
+  letter-spacing: 0.8px;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-shadow: 0 0 18px rgba(216, 180, 254, 0.6);
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(8px);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-subtitle.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.cosmic-sparkle {
+  color: #f0abfc;
+  font-size: 13px;
+  animation: cosmicTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes cosmicTwinkle {
+  0% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1.25) rotate(45deg); filter: drop-shadow(0 0 8px #e879f9); }
+}
+
+/* 2. Main Celestial Title: "You make my universe brighter." */
+.universe-title {
+  color: #fff2ff;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5.2vw, 62px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(192, 132, 252, 0.4);
+  opacity: 0;
+  transform: translateY(22px) scale(0.96);
+  filter: blur(10px);
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-title.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.title-line-1 {
+  display: inline-block;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 35px rgba(232, 121, 249, 0.45);
+}
+
+.title-line-2 {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #d8b4fe 0%,
+    #f5d0fe 25%,
+    #ffffff 50%,
+    #f5d0fe 75%,
+    #d8b4fe 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: celestialTextShine 4.5s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(216, 180, 254, 0.65));
+}
+
+@keyframes celestialTextShine {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* 3. Divider & Birthday Tag */
+.universe-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #f0abfc;
+  margin: 22px 0 16px;
+  font-size: 19px;
+  opacity: 0;
+  transform: scaleX(0.2);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-divider.is-visible {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.divider-line {
+  width: 65px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #e879f9 50%, #d8b4fe 100%);
+  box-shadow: 0 0 10px rgba(232, 121, 249, 0.75);
+}
+
+.universe-divider .divider-line:last-of-type {
+  background: linear-gradient(90deg, #d8b4fe 0%, #e879f9 50%, transparent 100%);
+}
+
+.divider-heart {
+  font-size: 18px;
+  color: #f472b6;
+  text-shadow: 0 0 14px #ec4899;
+  animation: heartPulseSoft 2.2s ease-in-out infinite;
+}
+
+.divider-sparkle {
+  color: #e9d5ff;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+@keyframes heartPulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); color: #fb7185; text-shadow: 0 0 20px #f43f5e; }
+}
+
+.universe-birthday {
+  color: #e9d5ff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  opacity: 0;
+  transform: translateY(12px);
+  text-shadow: 0 0 15px rgba(216, 180, 254, 0.6);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-birthday.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  letter-spacing: 5px;
+}
+
+/* 4. Hero Name: Disty ♡ (Celestial Bloom) */
+.universe-name {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+  filter: blur(12px);
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-name.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.universe-name-text {
+  color: #ffffff;
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.95),
+    0 0 40px #c084fc,
+    0 0 70px #9333ea,
+    0 0 100px #7928ca;
+  animation: nameCosmicPulse 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes nameCosmicPulse {
+  0% {
+    text-shadow:
+      0 0 18px rgba(255, 255, 255, 0.85),
+      0 0 35px #c084fc,
+      0 0 60px #9333ea;
+  }
+  100% {
+    text-shadow:
+      0 0 28px rgba(255, 255, 255, 1),
+      0 0 55px #e879f9,
+      0 0 90px #a855f7,
+      0 0 125px #7928ca;
+  }
+}
+
+.universe-name-heart {
+  display: inline-block;
+  color: #f472b6;
+  font-size: 32px;
+  vertical-align: top;
+  margin-left: 8px;
+  text-shadow: 0 0 20px #f472b6, 0 0 35px #e879f9;
+  animation: heartPulseAura 2s ease-in-out infinite;
+}
+
+@keyframes heartPulseAura {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.25) rotate(-6deg);
+    color: #fb7185;
+    text-shadow: 0 0 25px #fb7185, 0 0 45px #f43f5e;
+  }
+}
+
+/* 5. Description */
+.universe-description {
+  max-width: 500px;
+  margin: 16px auto 28px;
+  color: #d8cbe7;
+  font-size: 14.5px;
+  line-height: 1.85;
+  text-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-description.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* 6. Action Button Container */
+.universe-button-container {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.universe-button-container.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.universe-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 230px;
+  padding: 15px 28px;
+  color: #ffffff;
+  background: rgba(168, 85, 247, 0.22);
+  border: 1px solid rgba(216, 180, 254, 0.8);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.3), 0 0 0 1px rgba(232, 121, 249, 0.2);
+  animation: cosmicButtonGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes cosmicButtonGlow {
+  0% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+    border-color: rgba(216, 180, 254, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 35px rgba(232, 121, 249, 0.55), 0 0 50px rgba(168, 85, 247, 0.3);
+    border-color: #f5d0fe;
+  }
+}
+
+.universe-button:hover {
+  background: rgba(168, 85, 247, 0.45);
+  border-color: #ffffff;
+  box-shadow: 0 0 40px rgba(192, 132, 252, 0.7);
+  transform: translateY(-4px);
+}
+
+.button-arrow {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.universe-button:hover .button-arrow {
+  transform: translateX(6px);
+}
+
+.universe-button-open {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(236, 72, 153, 0.45));
+  border-color: #f0abfc;
+  box-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
+}
+
+.universe-button-open:hover {
+  box-shadow: 0 0 45px rgba(244, 114, 182, 0.7);
+}
+
+/* Footer */
+.universe-footer {
+  margin-top: 40px;
+  color: rgba(216, 180, 254, 0.55);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* Corner Sparkles */
+.universe-corner {
+  position: absolute;
+  color: rgba(216, 180, 254, 0.65);
+  font-size: 28px;
+  text-shadow: 0 0 15px #c084fc;
+  animation: orbitFloat 5s ease-in-out infinite;
+}
+
+.universe-corner-left {
+  top: 40px;
+  left: 45px;
+}
+
+.universe-corner-right {
+  right: 45px;
+  bottom: 40px;
+  animation-delay: -2.5s;
+}
+
+.universe-bottom-glow {
+  position: absolute;
+  bottom: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: #9333ea;
+  filter: blur(140px);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* =========================================
+   ANIMATIONS & RESPONSIVE
+========================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   INTERACTIVE STARLIGHT TAP BURSTS
+========================================= */
+
+.universe-tap-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
+}
+
+.universe-tap-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+  filter: drop-shadow(0 0 10px rgba(232, 121, 249, 0.9));
+  animation: tapBurst 1s ease-out forwards;
+}
+
+@keyframes tapBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -80%) scale(1.4) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(1.8) rotate(-15deg);
+  }
+}
+
+/* =========================================
+   TOP ACTIONS (REPLAY/SKIP)
+========================================= */
+
+.universe-top-actions {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================================
+   CUTE 3D GLOWING PLANET DISTY
+========================================= */
+
+.universe-planet-disty {
+  position: absolute;
+  top: 18%;
+  right: 7%;
+  z-index: 15;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: planetFloating 6s ease-in-out infinite;
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+.universe-planet-disty:hover {
+  transform: scale(1.08);
+}
+
+.universe-planet-disty.is-bouncing {
+  animation: planetSpinBounce 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes planetFloating {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+@keyframes planetSpinBounce {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.22) rotate(180deg); }
+  70% { transform: scale(0.92) rotate(340deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+.planet-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.4) 0%, rgba(168, 85, 247, 0.15) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+.planet-body {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd6f0 0%, #f472b6 40%, #c084fc 75%, #6b21a8 100%);
+  box-shadow:
+    inset -6px -6px 14px rgba(49, 10, 82, 0.6),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.7),
+    0 0 25px rgba(232, 121, 249, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planet-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 118px;
+  height: 38px;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  border-radius: 50%;
+  border: 3.5px solid rgba(254, 215, 170, 0.85);
+  box-shadow:
+    0 0 15px rgba(251, 146, 60, 0.6),
+    inset 0 0 10px rgba(244, 114, 182, 0.5);
+  pointer-events: none;
+}
+
+.planet-heart-mark {
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 0 0 8px #ff75ad, 0 0 15px #f43f5e;
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+.planet-orbit-moon {
+  position: absolute;
+  font-size: 12px;
+  color: #fef08a;
+  filter: drop-shadow(0 0 6px #facc15);
+  animation: moonOrbit 5s linear infinite;
+}
+
+@keyframes moonOrbit {
+  from {
+    transform: rotate(0deg) translateX(54px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(54px) rotate(-360deg);
+  }
+}
+
+.planet-badge {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(30, 16, 56, 0.8);
+  border: 1px solid rgba(232, 121, 249, 0.45);
+  color: #f5d0fe;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.planet-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.planet-tooltip {
+  position: absolute;
+  top: 105%;
+  width: 210px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(24, 12, 45, 0.95);
+  border: 1px solid #f472b6;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(219, 39, 119, 0.35);
+  animation: tooltipFade 0.3s ease-out;
+  pointer-events: none;
+}
+
+@keyframes tooltipFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   CUTE SPACE MASCOT (BUNNY ASTRONAUT)
+========================================= */
+
+.universe-mascot {
+  position: absolute;
+  top: 24%;
+  left: 7%;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: mascotFloat 7s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(5deg);
+  }
+}
+
+.mascot-ufo {
+  font-size: 46px;
+  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.6));
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.mascot-ufo:hover {
+  transform: scale(1.15) rotate(12deg);
+}
+
+.mascot-badge {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  background: rgba(30, 16, 56, 0.75);
+  border: 1px solid rgba(216, 180, 254, 0.35);
+  color: #f0abfc;
+  font-size: 10.5px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+/* =========================================
+   COSMIC INFO CHIPS
+========================================= */
+
+.universe-cosmic-chips {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.chips-left {
+  bottom: 12%;
+  left: 5%;
+}
+
+.chips-right {
+  bottom: 12%;
+  right: 5%;
+  align-items: flex-end;
+}
+
+.cosmic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgba(22, 12, 44, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  color: #e9d5ff;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  animation: chipFloat 8s ease-in-out infinite alternate;
+}
+
+.chips-left .cosmic-chip:nth-child(2) {
+  animation-delay: -3s;
+}
+
+.chips-right .cosmic-chip:nth-child(2) {
+  animation-delay: -5s;
+}
+
+@keyframes chipFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.chip-icon {
+  font-size: 14px;
+}
+
+.universe-button-pulse {
+  animation: universeButtonPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes universeButtonPulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(232, 121, 249, 0.4), 0 0 0 0 rgba(244, 114, 182, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(232, 121, 249, 0.65), 0 0 0 8px rgba(244, 114, 182, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 950px) {
+  .universe-planet-disty {
+    top: 12%;
+    right: 4%;
+    transform: scale(0.85);
+  }
+  .universe-mascot {
+    top: 14%;
+    left: 4%;
+    transform: scale(0.85);
+  }
+  .universe-cosmic-chips {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .universe-planet-disty {
+    display: none;
+  }
+  .universe-mascot {
+    display: none;
+  }
+  .universe-top-actions {
+    top: 16px;
+    right: 16px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .universe-page {
+    padding: 24px 14px !important;
+  }
+
+  .universe-back-pill,
+  .universe-replay-pill,
+  .universe-skip-pill {
+    top: 14px;
+    padding: 6px 14px;
+    font-size: 11px;
+  }
+
+  .universe-back-pill {
+    left: 14px;
+  }
+
+  .universe-replay-pill,
+  .universe-skip-pill {
+    right: 14px;
+  }
+
+  .universe-content {
+    padding: 20px 4px;
+  }
+
+  .universe-label {
+    font-size: 9px;
+    letter-spacing: 3.5px;
+    margin-bottom: 12px;
+  }
+
+  .universe-moon {
+    font-size: 46px;
+  }
+
+  .constellation-wrapper {
+    max-width: 310px;
+  }
+
+  .universe-title {
+    font-size: clamp(30px, 8.5vw, 44px);
+  }
+
+  .universe-name {
+    font-size: 54px;
+  }
+
+  .universe-description {
+    font-size: 12.5px;
+    max-width: 310px;
+  }
+
+  .universe-button {
+    min-width: 210px;
+    padding: 13px 24px;
+    font-size: 12px;
+  }
+
+  .universe-footer {
+    margin-top: 30px;
+    font-size: 8px;
+  }
+
+  .universe-corner-left {
+    top: 15px;
+    left: 15px;
+  }
+
+  .universe-corner-right {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+@media (max-height: 750px) and (min-width: 601px) {
+  .universe-content {
+    transform: scale(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe-page *,
+  .universe-page *::before,
+  .universe-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

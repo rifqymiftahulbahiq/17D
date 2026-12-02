@@ -1,0 +1,455 @@
+/* ============================================================
+   A LETTER FOR YOU — PREMIUM ELEGANT LETTER
+   ============================================================ */
+
+.letter-stage-content {
+  width: 100%;
+  position: relative;
+}
+
+.letter-nav-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+
+.love-letter-page {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   PREMIUM LETTER WRAPPER (SEAMLESS IN CARD)
+========================================= */
+
+.letter-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: all 0.4s ease;
+}
+
+/* Top Stamp / Wax Seal Icon */
+.letter-top-icon {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #db2777);
+  box-shadow:
+    0 10px 25px rgba(219, 39, 119, 0.35),
+    0 0 0 6px rgba(255, 225, 237, 0.75);
+  animation: sealPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes sealPulse {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 25px rgba(219, 39, 119, 0.32),
+      0 0 0 6px rgba(255, 225, 237, 0.65);
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow:
+      0 14px 30px rgba(219, 39, 119, 0.45),
+      0 0 0 9px rgba(255, 225, 237, 0.9);
+  }
+}
+
+.letter-heart-icon {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #db2777;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Heading */
+.letter-heading {
+  text-align: center;
+}
+
+.letter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #db2777;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.letter-heading h2 {
+  margin: 10px 0 6px;
+  color: #881337;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.letter-subtitle {
+  margin: 0;
+  color: #9d6f83;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Divider */
+.letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0 24px;
+  color: #ec4899;
+}
+
+.letter-divider span {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f472b6, transparent);
+}
+
+/* Content */
+.letter-content {
+  min-height: 160px;
+  color: #4c1d34;
+  text-align: left;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.letter-typed-text {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.82;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #4c1d34;
+  letter-spacing: 0.15px;
+}
+
+.letter-typing-cursor {
+  display: inline;
+  margin-left: 2px;
+  color: #db2777;
+  font-weight: 700;
+  animation: letterCursorBlink 0.7s steps(2, start) infinite;
+}
+
+@keyframes letterCursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.letter-decoration {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  font-size: 32px;
+  filter: drop-shadow(0 6px 16px rgba(219, 39, 119, 0.25));
+}
+
+.letter-decoration-left {
+  top: 10%;
+  left: 6px;
+}
+
+.letter-decoration-right {
+  right: 6px;
+  bottom: 12%;
+}
+
+.letter-signature-heart {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 30px;
+  filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.35));
+}
+
+.letter-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 207, 221, 0.85);
+  color: #db2777;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   MUSIC PLAYER CARD
+========================================= */
+
+.letter-music-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 22px auto 0;
+  max-width: 680px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid rgba(236, 72, 153, 0.25);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.95), rgba(255, 226, 237, 0.95));
+  box-shadow: 0 8px 24px rgba(190, 80, 130, 0.12);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.letter-music-card:hover {
+  border-color: rgba(236, 72, 153, 0.45);
+  box-shadow: 0 10px 28px rgba(190, 80, 130, 0.18);
+}
+
+.letter-music-card.is-playing {
+  border-color: rgba(236, 72, 153, 0.5);
+  background: linear-gradient(135deg, rgba(255, 235, 244, 0.98), rgba(255, 218, 233, 0.98));
+  box-shadow:
+    0 10px 28px rgba(219, 39, 119, 0.18),
+    0 0 20px rgba(244, 114, 182, 0.25);
+}
+
+.letter-music-card.is-waiting {
+  border-color: rgba(236, 72, 153, 0.65);
+  background: linear-gradient(135deg, rgba(255, 238, 246, 0.98), rgba(255, 224, 238, 0.98));
+  animation: musicWaitingGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes musicWaitingGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.25), 0 8px 24px rgba(190, 80, 130, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(244, 114, 182, 0.4), 0 12px 28px rgba(219, 39, 119, 0.2);
+  }
+}
+
+.letter-nav-footer {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.letter-music-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ec4899, #be185d);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.3);
+  transition: all 0.25s ease;
+}
+
+.letter-music-icon:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(190, 24, 93, 0.45);
+}
+
+.letter-music-icon.is-waiting {
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  animation: waitingPulse 2s ease-in-out infinite;
+}
+
+@keyframes waitingPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+  }
+}
+
+.letter-music-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(236, 72, 153, 0.5);
+  animation: pulseRing 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.letter-music-slash {
+  position: absolute;
+  width: 32px;
+  height: 3px;
+  border-radius: 10px;
+  background: white;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 3px rgba(89, 13, 38, 0.3);
+  pointer-events: none;
+}
+
+.letter-music-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.letter-music-label {
+  color: #db2777;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.letter-music-info strong {
+  color: #87284b;
+  font-family: Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.letter-music-status {
+  color: #9d6f83;
+  font-size: 11.5px;
+}
+
+.letter-music-equalizer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 25px;
+}
+
+.letter-music-equalizer span {
+  width: 3.5px;
+  height: 7px;
+  border-radius: 5px;
+  background: #db2777;
+}
+
+.letter-music-card.is-playing .letter-music-equalizer span {
+  animation: letterMusicWave 0.7s ease-in-out infinite alternate;
+}
+
+.letter-music-card.is-playing .letter-music-equalizer span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.letter-music-card.is-playing .letter-music-equalizer span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.letter-music-card.is-playing .letter-music-equalizer span:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes letterMusicWave {
+  from {
+    height: 5px;
+  }
+  to {
+    height: 23px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .love-letter-page {
+    padding: 0;
+  }
+
+  .letter-card {
+    padding: 0;
+  }
+
+  .letter-content {
+    min-height: 140px;
+  }
+
+  .letter-top-icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 12px;
+  }
+
+  .letter-heading h2 {
+    font-size: 26px;
+  }
+
+  .letter-typed-text {
+    font-size: 14.5px;
+    line-height: 1.78;
+  }
+
+  .letter-decoration {
+    font-size: 24px;
+  }
+
+  .letter-music-card {
+    padding: 11px 14px;
+    gap: 11px;
+  }
+
+  .letter-music-icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-typing-cursor {
+    animation: none;
+  }
+}
