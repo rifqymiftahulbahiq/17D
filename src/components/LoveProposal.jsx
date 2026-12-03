@@ -16,8 +16,6 @@ import {
 import catBirthdayImg from '../assets/cat-birthday-17th.png'
 import './LoveProposal.css'
 
-const PROPOSAL_MUSIC_TIME_KEY = 'dear_disty_proposal_music_time'
-
 const WHATSAPP_NUMBER = '6288223816387'
 
 const letterText = `Hai, Disty. 💗
@@ -192,9 +190,15 @@ export default function LoveProposal({
     onPageChange?.(page)
   }, [page, onPageChange])
 
-  // Putar letter-song3.mp3 HANYA di halaman cerita '1000x' ('question'); hentikan di 'intro', 'letter', & 'closing'
+  // Putar letter-song3.mp3 dari awal (0:00) HANYA di halaman cerita '1000x' ('question')
   useEffect(() => {
     const audio = audioRef.current
+
+    try {
+      sessionStorage.removeItem('dear_disty_proposal_music_time')
+    } catch {
+      // ignore
+    }
 
     if (!shouldPlayMusic) {
       document.querySelectorAll('audio').forEach((audioEl) => {
@@ -205,42 +209,19 @@ export default function LoveProposal({
         audio.currentTime = 0
       }
       setMusicPlaying(false)
-      try {
-        sessionStorage.removeItem(PROPOSAL_MUSIC_TIME_KEY)
-      } catch {
-        // ignore
-      }
       return
     }
 
     if (!audio) return
     audio.volume = 0.6
-
-    // Restore posisi lagu jika halaman di-refresh saat berada di question
-    const restoreTime = () => {
-      try {
-        const saved = parseFloat(sessionStorage.getItem(PROPOSAL_MUSIC_TIME_KEY) || '0')
-        if (saved && Number.isFinite(saved) && saved > 0) {
-          if (!audio.duration || saved < audio.duration) {
-            audio.currentTime = saved
-          }
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    if (audio.readyState >= 1) {
-      restoreTime()
-    } else {
-      audio.addEventListener('loadedmetadata', restoreTime, { once: true })
-    }
+    audio.currentTime = 0
 
     let isCancelled = false
     let cleanupListeners = null
 
     const tryPlay = async () => {
       try {
+        audio.currentTime = 0
         await audio.play()
         if (!isCancelled) setMusicPlaying(true)
       } catch {
@@ -249,6 +230,7 @@ export default function LoveProposal({
           if (cleanupListeners) cleanupListeners()
           if (isCancelled) return
           try {
+            audio.currentTime = 0
             await audio.play()
             if (!isCancelled) setMusicPlaying(true)
           } catch {
@@ -308,6 +290,7 @@ export default function LoveProposal({
     const audio = audioRef.current
     if (audio) {
       audio.volume = 0.6
+      audio.currentTime = 0
       audio.play().then(() => setMusicPlaying(true)).catch(() => {})
     }
   }
@@ -994,21 +977,12 @@ export default function LoveProposal({
 
   return (
     <main className={`proposal-page ${isFairytale ? 'is-fairytale' : ''}`} onClick={handlePageClick}>
-      {/* BACKGROUND AUDIO (Khusus halaman Fairytale & Closing: letter-song3.mp3) */}
+      {/* BACKGROUND AUDIO (Khusus halaman cerita '1000x': letter-song3.mp3) */}
       <audio
         ref={audioRef}
         src={`${import.meta.env.BASE_URL}letter-song3.mp3`}
         loop
         preload="auto"
-        onTimeUpdate={() => {
-          if (shouldPlayMusic && audioRef.current && !audioRef.current.paused) {
-            try {
-              sessionStorage.setItem(PROPOSAL_MUSIC_TIME_KEY, String(audioRef.current.currentTime))
-            } catch {
-              // ignore
-            }
-          }
-        }}
         onPlay={() => setMusicPlaying(true)}
         onPause={() => setMusicPlaying(false)}
       />

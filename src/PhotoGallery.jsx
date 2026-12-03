@@ -227,43 +227,29 @@ export default function PhotoGallery() {
   }, [showPhoto, activePhoto])
 
   // =========================================
-  // MUSIC (AUTO-PLAY ON ENTER & RESUME ON REFRESH)
+  // MUSIC (AUTO-PLAY FROM 0:00 ON ENTER & REFRESH)
   // =========================================
-
-  const MOMENTS_MUSIC_TIME_KEY = 'disty_moments_music_time'
 
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
 
+    try {
+      sessionStorage.removeItem('disty_moments_music_time')
+    } catch {
+      // ignore
+    }
+
     audio.volume = 0.60
     audio.loop = true
-
-    // Restore posisi detik lagu terakhir jika sebelumnya sedang diputar lalu di-refresh
-    const restoreTime = () => {
-      try {
-        const savedTime = parseFloat(sessionStorage.getItem(MOMENTS_MUSIC_TIME_KEY) || '0')
-        if (savedTime && Number.isFinite(savedTime) && savedTime > 0) {
-          if (!audio.duration || savedTime < audio.duration) {
-            audio.currentTime = savedTime
-          }
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    if (audio.readyState >= 1) {
-      restoreTime()
-    } else {
-      audio.addEventListener('loadedmetadata', restoreTime, { once: true })
-    }
+    audio.currentTime = 0
 
     let isCancelled = false
     let cleanupListeners = null
 
     const playAudio = async () => {
       try {
+        audio.currentTime = 0
         await audio.play()
         if (!isCancelled) {
           setMusicPlaying(true)
@@ -277,10 +263,11 @@ export default function PhotoGallery() {
           setWaitingInteraction(true)
         }
 
-        // Fallback interaksi pertama: begitu layar diklik atau disentuh di mana saja, langsung putar otomatis
+        // Fallback interaksi pertama: begitu layar diklik atau disentuh di mana saja, langsung putar dari awal
         const handleFirstInteraction = async () => {
           if (cleanupListeners) cleanupListeners()
           try {
+            audio.currentTime = 0
             await audio.play()
             if (!isCancelled) {
               setMusicPlaying(true)
@@ -313,6 +300,7 @@ export default function PhotoGallery() {
       isCancelled = true
       if (cleanupListeners) cleanupListeners()
       audio.pause()
+      audio.currentTime = 0
     }
   }, [])
 
@@ -463,11 +451,6 @@ export default function PhotoGallery() {
           src={`${import.meta.env.BASE_URL}letter-song.mp3`}
           loop
           preload="auto"
-          onTimeUpdate={() => {
-            if (audioRef.current && !audioRef.current.paused) {
-              sessionStorage.setItem(MOMENTS_MUSIC_TIME_KEY, String(audioRef.current.currentTime))
-            }
-          }}
           onPlay={() => {
             setMusicPlaying(true)
             setWaitingInteraction(false)

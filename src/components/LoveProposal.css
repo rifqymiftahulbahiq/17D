@@ -1252,16 +1252,21 @@
 }
 
 /* Responsive */
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .proposal-page {
     justify-content: flex-start;
     min-height: 100svh;
-    padding: 30px 13px 75px;
+    padding: 68px 24px 78px;
   }
 
   .proposal-card {
-    max-width: 100%;
-    border-radius: 27px;
+    width: 90%;
+    max-width: min(86vw, 430px);
+    border-radius: 26px;
+    background: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 240, 247, 0.86) 50%,
+        rgba(255, 230, 242, 0.84) 100%);
   }
 
   .proposal-card::before {
@@ -1270,8 +1275,15 @@
   }
 
   .proposal-content {
-    padding: 38px 21px;
-    border-radius: 24px;
+    padding: 32px 20px;
+    border-radius: 23px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(250, 224, 234, .34), transparent 35%),
+      linear-gradient(145deg, rgba(255, 254, 253, 0.9), rgba(255, 248, 251, 0.86));
+  }
+
+  .proposal-closing-cat-card {
+    width: min(100%, 215px);
   }
 
   .proposal-content::before {

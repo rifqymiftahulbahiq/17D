@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./BirthdayGift.css";
 
-// Optimized stars: 40 stars, GPU-friendly (zero CPU blur recalculation)
-const stars = Array.from({ length: 42 }, (_, i) => ({
+// Optimized stars: 28 stars, GPU-friendly (zero CPU blur recalculation)
+const stars = Array.from({ length: 28 }, (_, i) => ({
   id: i,
   left: `${(i * 37 + 11) % 100}%`,
   top: `${(i * 53 + 7) % 100}%`,
@@ -14,7 +14,7 @@ const stars = Array.from({ length: 42 }, (_, i) => ({
 }));
 
 // Floating stardust motes
-const stardust = Array.from({ length: 18 }, (_, i) => ({
+const stardust = Array.from({ length: 10 }, (_, i) => ({
   id: i,
   left: `${(i * 31 + 6) % 94}%`,
   bottom: `${(i * 23) % 90}%`,
@@ -29,7 +29,6 @@ const meteors = [
   { id: 1, top: "10%", left: "14%", duration: "5.5s", delay: "0s", angle: -36, length: 180, bright: false },
   { id: 2, top: "24%", right: "12%", duration: "6.8s", delay: "2.2s", angle: -38, length: 230, bright: true },
   { id: 3, top: "45%", left: "8%", duration: "6.2s", delay: "4.5s", angle: -34, length: 170, bright: false },
-  { id: 4, top: "14%", right: "28%", duration: "7.5s", delay: "6.2s", angle: -40, length: 240, bright: true },
 ];
 
 const heartStars = [
@@ -57,6 +56,8 @@ const starData = heartStars.map(([targetX, targetY], i) => {
     targetY,
     orbitX,
     orbitY,
+    dx: orbitX - targetX,
+    dy: orbitY - targetY,
     size: i % 4 === 0 ? 4 : 2.7,
   };
 });
@@ -384,33 +385,34 @@ export default function BirthdayGift({ onContinue, onBack }) {
                 className="heart-outline"
               />
 
-              {/* Moving Stars: from orbit circle -> heart coords */}
+              {/* Moving Stars: GPU-composited transform from orbit circle -> heart coords */}
               {starData.map((star) => {
                 const isSwirling = phase === "swirl";
-                const curX = isSwirling ? star.orbitX : star.targetX;
-                const curY = isSwirling ? star.orbitY : star.targetY;
 
                 return (
-                  <g key={`star-${star.id}`}>
+                  <g
+                    key={`star-${star.id}`}
+                    className="constellation-star-mover"
+                    style={{
+                      transform: isSwirling
+                        ? `translate3d(${star.dx}px, ${star.dy}px, 0)`
+                        : "translate3d(0px, 0px, 0)",
+                      transitionDelay: `${star.id * 0.025}s`,
+                    }}
+                  >
                     {/* Soft halo glow behind dot */}
                     <circle
-                      cx={curX}
-                      cy={curY}
-                      r={phase === "complete" ? 9 : 6}
+                      cx={star.targetX}
+                      cy={star.targetY}
+                      r={phase === "complete" ? 8.5 : 5.5}
                       className="constellation-glow"
-                      style={{
-                        transitionDelay: `${star.id * 0.025}s`,
-                      }}
                     />
                     {/* The star dot itself */}
                     <circle
-                      cx={curX}
-                      cy={curY}
+                      cx={star.targetX}
+                      cy={star.targetY}
                       r={phase === "complete" ? star.size : 3.2}
                       className="constellation-dot"
-                      style={{
-                        transitionDelay: `${star.id * 0.025}s`,
-                      }}
                     />
                   </g>
                 );

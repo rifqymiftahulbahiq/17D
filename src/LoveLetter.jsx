@@ -32,8 +32,6 @@ Terima kasih ya, Disty... terima kasih sudah bertahan sejauh ini, sudah menjadi 
 With warmest wishes and a little surprise,  
 Someone who wishes to make your day a little more special. ♡`
 
-const LETTER_MUSIC_TIME_KEY = 'disty_letter_music_time'
-
 export default function LoveLetter() {
   const [displayedText, setDisplayedText] = useState('')
   const [isFinished, setIsFinished] = useState(false)
@@ -59,38 +57,26 @@ export default function LoveLetter() {
     return () => clearInterval(timer)
   }, [])
 
-  // Otomatis putar musik saat masuk halaman surat & restore posisi jika di-refresh
+  // Otomatis putar musik dari awal (0:00) setiap masuk atau refresh halaman surat
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
 
+    try {
+      sessionStorage.removeItem('disty_letter_music_time')
+    } catch {
+      // ignore
+    }
+
     audio.volume = 0.70
-
-    // Restore posisi detik lagu terakhir jika sebelumnya sedang diputar lalu di-refresh
-    const restoreTime = () => {
-      try {
-        const savedTime = parseFloat(sessionStorage.getItem(LETTER_MUSIC_TIME_KEY) || '0')
-        if (savedTime && Number.isFinite(savedTime) && savedTime > 0) {
-          if (!audio.duration || savedTime < audio.duration) {
-            audio.currentTime = savedTime
-          }
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    if (audio.readyState >= 1) {
-      restoreTime()
-    } else {
-      audio.addEventListener('loadedmetadata', restoreTime, { once: true })
-    }
+    audio.currentTime = 0
 
     let isCancelled = false
     let cleanupListeners = null
 
     const playAudio = async () => {
       try {
+        audio.currentTime = 0
         await audio.play()
         if (!isCancelled) {
           setMusicPlaying(true)
@@ -104,10 +90,11 @@ export default function LoveLetter() {
           setWaitingInteraction(true)
         }
 
-        // Tangkap sentuhan/klik/scroll pertama di mana saja di layar untuk langsung menyalakan musik
+        // Tangkap sentuhan/klik/scroll pertama di mana saja di layar untuk langsung menyalakan musik dari awal
         const handleFirstInteraction = async () => {
           if (cleanupListeners) cleanupListeners()
           try {
+            audio.currentTime = 0
             await audio.play()
             if (!isCancelled) {
               setMusicPlaying(true)
@@ -140,6 +127,7 @@ export default function LoveLetter() {
       isCancelled = true
       if (cleanupListeners) cleanupListeners()
       audio.pause()
+      audio.currentTime = 0
     }
   }, [])
 
@@ -180,11 +168,6 @@ export default function LoveLetter() {
         src={`${import.meta.env.BASE_URL}letter-song2.mp3`}
         loop
         preload="auto"
-        onTimeUpdate={() => {
-          if (audioRef.current && !audioRef.current.paused) {
-            sessionStorage.setItem(LETTER_MUSIC_TIME_KEY, String(audioRef.current.currentTime))
-          }
-        }}
         onPlay={() => {
           setMusicPlaying(true)
           setWaitingInteraction(false)
