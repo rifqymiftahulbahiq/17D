@@ -214,7 +214,9 @@ export default function LoveProposal({
 
     if (!audio) return
     audio.volume = 0.6
+    audio.pause()
     audio.currentTime = 0
+    audio.load()
 
     let isCancelled = false
     let cleanupListeners = null

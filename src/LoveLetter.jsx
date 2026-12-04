@@ -69,7 +69,9 @@ export default function LoveLetter() {
     }
 
     audio.volume = 0.70
+    audio.pause()
     audio.currentTime = 0
+    audio.load()
 
     let isCancelled = false
     let cleanupListeners = null

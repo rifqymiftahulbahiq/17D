@@ -242,7 +242,9 @@ export default function PhotoGallery() {
 
     audio.volume = 0.60
     audio.loop = true
+    audio.pause()
     audio.currentTime = 0
+    audio.load()
 
     let isCancelled = false
     let cleanupListeners = null

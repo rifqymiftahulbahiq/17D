@@ -1254,6 +1254,15 @@
     padding: 24px 14px !important;
   }
 
+  .galaxy-swirl-group.is-swirl {
+    animation: none;
+  }
+
+  .constellation-star-mover {
+    will-change: auto;
+    transition-timing-function: ease-out;
+  }
+
   .universe-back-pill,
   .universe-replay-pill,
   .universe-skip-pill {
